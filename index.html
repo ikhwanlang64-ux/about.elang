@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun ke-20, Salza Bella Putri Adelia</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Playfair Display, Great Vibes, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: '#102A43',
+                        royal: '#244A7C',
+                        dusty: '#6C8EBF',
+                        periwinkle: '#B8CCF0',
+                        pastelblue: '#DCEEFB',
+                        iceblue: '#F2F8FF',
+                        cream: '#FFFDF9',
+                        goldsoft: '#D4AF37',
+                        silversoft: '#CBD5E1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background Halaman Utama menggunakan bunga_tulip_1.avif */
+        body {
+            background-color: #E3F0FC;
+            background-image:
+                linear-gradient(135deg, rgba(242, 248, 255, 0.72) 0%, rgba(211, 230, 249, 0.65) 100%),
+                url('bunga_tulip_1.avif');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: #102A43;
+            overflow-x: hidden;
+        }
+
+        /* Kunci scroll sebelum kado dibuka */
+        body.lock-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 18px 45px rgba(16, 42, 67, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+       /* Background Bunga Khusus Kotak Hero (Solid & Tidak Nerawang) */
+        .hero-flower-card {
+            background-color: #FFFFFF;
+            background-image:
+                radial-gradient(circle at center, rgba(255, 255, 255, 0.94) 0%, rgba(242, 248, 255, 0.86) 58%, rgba(242, 248, 255, 0.35) 100%),
+                url('background_1.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border: 2px solid #FFFFFF;
+            box-shadow: 0 20px 50px rgba(16, 42, 67, 0.18);
+        }
+
+.hero-text-legible {
+    text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95);
+}
+
+        /* Background Halaman Awal Buka Kado menggunakan bunga_tulip_2.jpeg */
+        #welcome-overlay {
+            background-image:
+                linear-gradient(145deg, rgba(14, 37, 61, 0.68) 0%, rgba(27, 59, 99, 0.58) 50%, rgba(44, 85, 135, 0.68) 100%),
+                url('bunga_tulip_2.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.85s ease;
+        }
+        #welcome-overlay.hidden-overlay {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* Gebyaran Bunga saat Buka Kado */
+        #floral-burst-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 65;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .burst-flower {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) scale(0.2);
+            opacity: 0;
+            will-change: transform, opacity;
+            animation: floralBurstOut var(--dur, 1.35s) cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+        }
+        @keyframes floralBurstOut {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) translate(0px, 0px) rotate(0deg) scale(0.35);
+            }
+            65% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) translate(var(--tx, 0px), var(--ty, 0px)) rotate(var(--rot, 240deg)) scale(var(--sc, 1.15));
+            }
+        }
+
+        /* Soft Floating Animation for Big Gift Box */
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .gift-float {
+            animation: giftFloat 3.4s ease-in-out infinite;
+        }
+
+        /* Smooth Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Candle Flame Animation */
+      .candle-flame {
+            position: absolute;
+            top: -19px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #FFFBE0 0%, #FFD166 45%, #FF8C00 85%, #FF4500 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 0 14px rgba(255, 200, 60, 0.9), 0 0 28px rgba(255, 140, 0, 0.55);
+            transform-origin: center bottom;
+            animation: flicker 0.16s infinite alternate ease-in-out;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            cursor: pointer;
+        }
+        .candle-flame.extinguished {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.15) translateY(-8px);
+            animation: none;
+            box-shadow: none;
+            pointer-events: none;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) rotate(-2deg) scaleY(1); }
+            100% { transform: translateX(-50%) rotate(2deg) scaleY(1.09); }
+        }
+
+        /* Puff of Smoke */
+      .smoke-puff {
+            position: absolute;
+            top: -19px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.65);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke-puff.active {
+            animation: smokeRise 1.3s ease-out forwards;
+        }
+        @keyframes smokeRise {
+            0% { opacity: 0.85; transform: translateX(-50%) translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateX(-38%) translateY(-42px) scale(2.8); }
+        }
+
+        /* ==========================================
+           STACKED WISH CARDS
+        ========================================== */
+        .wish-stack-container {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            height: 290px;
+            margin: 0 auto;
+            perspective: 1000px;
+            touch-action: pan-x;
+        }
+
+        .stack-card {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #FFFFFF;
+            background-image: linear-gradient(160deg, #FFFFFF 0%, #F4F9FF 100%);
+            border: 2px solid #8FB8E8;
+            box-shadow: 0 22px 45px rgba(16, 42, 67, 0.2), 0 4px 12px rgba(36, 74, 124, 0.12);
+            cursor: pointer;
+            user-select: none;
+            opacity: 1;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+            will-change: transform;
+        }
+
+        .stack-card.flying-up {
+            transform: translateY(-112%) rotate(-10deg) scale(0.95) !important;
+            opacity: 1 !important;
+            z-index: 40 !important;
+            transition: transform 0.34s cubic-bezier(0.32, 0.72, 0, 1) !important;
+        }
+
+        /* ==========================================
+           INFINITE MARQUEE: LEFT TO RIGHT (19 FRAMES)
+        ========================================== */
+        .marquee-viewport {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 1.25rem;
+            animation: marqueeLeftToRight 38s linear infinite;
+            will-change: transform;
+        }
+
+        @keyframes marqueeLeftToRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0%); }
+        }
+
+        .marquee-frame {
+            width: 190px;
+            flex-shrink: 0;
+            background: #FFFDF9;
+            padding: 10px;
+            border-radius: 14px;
+            border: 1px solid rgba(184, 204, 240, 0.85);
+            box-shadow: 0 10px 25px rgba(16, 42, 67, 0.08);
+        }
+
+        /* P.S. Toggle */
+        #ps-content {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.5s ease, opacity 0.5s ease, margin-top 0.3s ease;
+        }
+        #ps-content.open {
+            max-height: 220px;
+            opacity: 1;
+            margin-top: 1.25rem;
+        }
+
+        #toast {
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-periwinkle selection:text-navy lock-scroll">
+
+    <!-- Audio Background: lagu_my_love.mp3 (pastikan file satu folder dengan HTML ini) -->
+    <audio id="bg-music" src="lagu_my_love.mp3" loop preload="auto"></audio>
+
+    <!-- Layer Gebyaran Bunga saat Buka Kado -->
+    <div id="floral-burst-layer"></div>
+
+    <!-- Toast Message -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] opacity-0 -translate-y-4 pointer-events-none px-5 py-2.5 rounded-full bg-navy/95 text-white text-xs sm:text-sm font-medium shadow-xl border border-blue-200/40 whitespace-nowrap"></div>
+
+    <!-- ==========================================================
+         1. HALAMAN BUKA KADO (BG: bunga_tulip_2.jpeg)
+    =========================================================== -->
+    <div id="welcome-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center text-white px-6 text-center overflow-hidden">
+
+        <div class="relative z-10 max-w-md w-full flex flex-col items-center">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-blue-200/50 text-blue-50 text-xs font-medium tracking-[0.22em] uppercase mb-4 backdrop-blur-sm">
+                ✦ Special 20th Birthday ✦
+            </span>
+
+            <h1 class="font-script text-4xl sm:text-5xl md:text-6xl text-cream drop-shadow-md leading-tight mb-6">
+                Untuk Salza Bella Putri Adelia
+            </h1>
+
+            <button id="open-gift-btn" class="group flex flex-col items-center focus:outline-none cursor-pointer">
+                <div class="relative w-44 h-44 sm:w-52 sm:h-52 mb-7 flex items-center justify-center gift-float transition-transform duration-300 group-hover:scale-105">
+                    <div class="absolute inset-2 rounded-full bg-blue-300/25 blur-2xl group-hover:bg-blue-200/40 transition duration-500"></div>
+                    <svg class="relative w-full h-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.4)]" viewBox="0 0 160 160" fill="none">
+                        <path d="M24 38L27 45L34 48L27 51L24 58L21 51L14 48L21 45L24 38Z" fill="#F3E5AB" opacity="0.9"/>
+                        <path d="M136 30L138 35L143 37L138 39L136 44L134 39L129 37L134 35L136 30Z" fill="#DCEEFB" opacity="0.9"/>
+                        <path d="M140 84L142 88L146 90L142 92L140 96L138 92L134 90L138 88L140 84Z" fill="#F3E5AB" opacity="0.8"/>
+
+                        <path d="M80 48C56 16 28 24 40 46C48 54 70 51 80 48Z" fill="#D4AF37" stroke="#F3E5AB" stroke-width="1.5"/>
+                        <path d="M80 48C104 16 132 24 120 46C112 54 90 51 80 48Z" fill="#E8CA64" stroke="#F3E5AB" stroke-width="1.5"/>
+                        <ellipse cx="80" cy="48" rx="9" ry="7" fill="#F3E5AB" stroke="#C59B27" stroke-width="1.2"/>
+
+                        <rect x="20" y="48" width="120" height="26" rx="6" fill="url(#lidGrad)" stroke="#FFFFFF" stroke-width="2"/>
+                        <rect x="70" y="48" width="20" height="26" fill="url(#ribbonGrad)"/>
+                        <rect x="28" y="74" width="104" height="6" fill="#1B3B63" opacity="0.22"/>
+                        <rect x="28" y="74" width="104" height="66" rx="7" fill="url(#bodyGrad)" stroke="#FFFFFF" stroke-width="2"/>
+                        <rect x="70" y="74" width="20" height="66" fill="url(#ribbonGrad)"/>
+
+                        <defs>
+                            <linearGradient id="lidGrad" x1="20" y1="48" x2="140" y2="74" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#F2F8FF"/>
+                                <stop offset="1" stop-color="#B8CCF0"/>
+                            </linearGradient>
+                            <linearGradient id="bodyGrad" x1="28" y1="74" x2="132" y2="140" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#A6C8F0"/>
+                                <stop offset="1" stop-color="#5B86B8"/>
+                            </linearGradient>
+                            <linearGradient id="ribbonGrad" x1="70" y1="48" x2="90" y2="140" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#F3E5AB"/>
+                                <stop offset="0.5" stop-color="#D4AF37"/>
+                                <stop offset="1" stop-color="#B8901F"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+
+                <span class="px-10 py-3.5 rounded-full bg-cream text-navy font-semibold tracking-wide shadow-2xl border border-blue-200 hover:bg-iceblue hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5 text-sm sm:text-base">
+                    <span>Buka Kado</span>
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==========================================================
+         MAIN PAGE CONTENT (BG: bunga_tulip_1.avif)
+    =========================================================== -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-16 space-y-24 md:space-y-28">
+
+        <!-- 2. HERO SECTION (BG: background_1.png) -->
+        <section class="relative hero-flower-card rounded-[2rem] px-6 sm:px-10 md:px-16 py-16 md:py-24 text-center overflow-hidden">
+            <div class="relative z-10 flex flex-col items-center">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-cream/95 border border-periwinkle text-royal text-xs font-semibold tracking-[0.18em] uppercase mb-5 shadow-sm">
+                    from Elang to Zabella
+                </span>
+                <h1 class="hero-text-legible font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-navy tracking-tight mb-3">
+                    Selamat Ulang Tahun ke-20
+                </h1>
+                <h2 class="hero-text-legible font-script text-5xl sm:text-6xl md:text-7xl text-royal leading-tight mb-6 px-2">
+                    Salza Bella Putri Adelia
+                </h2>
+                <p class="hero-text-legible max-w-xl text-navy font-medium text-sm sm:text-base md:text-lg leading-relaxed mb-9">
+                    Selamat datang di kepala dua! Semoga babak baru di usiamu yang ke-20 ini secerah langit biru, setenang bunga yang mekar indah, dan dengan langkah-langkah penuh harapan, maaf yaa kalo kurang soalnya bingung kata - kata 👉🏻👈🏻🙂.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. SURAT SPESIAL -->
+        <section id="surat" class="reveal scroll-mt-10">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-10 md:p-14 relative overflow-hidden">
+                <div class="border border-periwinkle/80 rounded-2xl p-6 sm:p-10 md:p-12 bg-cream/75">
+                    <div class="text-center mb-8">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-dusty mb-2">Surat Spesial di Usia 20</p>
+                        <h3 class="font-serif text-2xl sm:text-3xl text-navy font-semibold">Untuk Salza Bella Putri Adelia</h3>
+                    </div>
+                    <div class="space-y-5 text-navy/90 text-sm sm:text-base leading-relaxed text-justify sm:text-center max-w-2xl mx-auto">
+                        <p>
+                            Selamat ulang tahun yang ke-20, Hari ini menjadi penanda indah bahwa kamu telah menyelesaikan masa remaja dan kini resmi melangkah masuk ke kepala dua, sebuah babak baru yang penuh cerita, proses belajar, dan peluang besar.
+                        </p>
+                        <p>
+                            Terima kasih karena selalu tumbuh menjadi pribadi yang hangat, lembut, dan menenangkan seperti hamparan bunga biru di bawah langit cerah. Mungkin usia 20 nanti akan membawa tantangan baru, tetapi percayalah bahwa kamu selalu lebih kuat dan mampu dari yang kamu bayangkan.
+                        </p>
+                        <p>
+                            Semoga di usia ke-20 ini, setiap doa yang kamu panjatkan perlahan menemukan jalannya. Semoga hatimu selalu diberi ketenangan, langkahmu dimudahkan, dikelilingi orang-orang yang tulus menyayangimu, dan senyummu tak pernah kehilangan sinarnya.
+                        </p>
+                    </div>
+                    <div class="mt-10 text-center">
+                        <p class="font-serif italic text-royal text-base sm:text-lg">Selamat memasuki usia ke-20.</p>
+                        <p class="font-script text-3xl sm:text-4xl text-navy mt-1">- Elang -</p>
+                        <div class="mt-7">
+                            <button id="ps-toggle-btn" class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white border border-periwinkle text-royal text-xs sm:text-sm font-medium hover:bg-pastelblue/60 transition shadow-sm cursor-pointer">
+                                <span id="ps-btn-text">Tampilkan P.S.</span>
+                            </button>
+                            <div id="ps-content" class="max-w-lg mx-auto">
+                                <div class="p-4 rounded-xl bg-pastelblue/70 border border-white text-navy/90 text-xs sm:text-sm italic leading-relaxed">
+                                    "P.S. Jangan pernah merasa terburu-buru di usia 20 ini. Nikmati setiap prosesnya, merasa capek itu wajar, dan tetaplah mekar dengan caramu sendiri yang indah."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <!-- 4. TIUP LILIN KE-20 -->
+        <section id="kue" class="reveal text-center space-y-6">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dusty">Make a Wish</span>
+                <h3 class="font-serif text-3xl sm:text-4xl text-navy font-semibold mt-1 mb-2">Tiup Lilin ke-20</h3>
+                <p id="cake-instruction" class="text-royal/90 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                    Klik api pada lilin angka 2 dan 0 untuk meniupnya.
+                </p>
+            </div>
+           <div class="glass-card rounded-[2rem] py-7 px-6 max-w-lg mx-auto flex flex-col items-center justify-center relative">
+                <div class="relative flex flex-col items-center select-none">
+
+                    <!-- Area Lilin Angka 20 (Biru, sumbu hitam rapat ke angka) -->
+                    <div class="flex items-end justify-center gap-1.5 z-20 relative translate-y-[60px] sm:translate-y-[72px] -mb-[60px] sm:-mb-[72px]">
+                        <!-- Lilin 2 -->
+                        <button class="candle-btn relative flex flex-col items-center focus:outline-none cursor-pointer" data-number="2" aria-label="Tiup lilin angka 2">
+                            <div class="smoke-puff" id="smoke-2"></div>
+                            <div class="candle-flame" id="flame-2"></div>
+                            <div class="w-1 h-4 bg-slate-900 rounded-t-full -mb-4 sm:-mb-5"></div>
+                            <span class="font-serif font-extrabold text-5xl sm:text-6xl leading-none text-transparent bg-clip-text bg-gradient-to-b from-iceblue via-pastelblue to-royal drop-shadow-[0_2px_6px_rgba(16,42,67,0.22)]" style="-webkit-text-stroke: 1.5px #244A7C;">2</span>
+                        </button>
+                        <!-- Lilin 0 -->
+                        <button class="candle-btn relative flex flex-col items-center focus:outline-none cursor-pointer" data-number="0" aria-label="Tiup lilin angka 0">
+                            <div class="smoke-puff" id="smoke-0"></div>
+                            <div class="candle-flame" id="flame-0"></div>
+                            <div class="w-1 h-4 bg-slate-900 rounded-t-full -mb-4 sm:-mb-5"></div>
+                            <span class="font-serif font-extrabold text-5xl sm:text-6xl leading-none text-transparent bg-clip-text bg-gradient-to-b from-iceblue via-pastelblue to-royal drop-shadow-[0_2px_6px_rgba(16,42,67,0.22)]" style="-webkit-text-stroke: 1.5px #244A7C;">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Gambar Kue kue_ultah.png utuh tanpa terpotong -->
+                    <div class="w-64 sm:w-72 z-10 relative pointer-events-none">
+                        <img src="kue_ultah.png" alt="Kue Ulang Tahun Salza Bella" class="w-full h-auto block drop-shadow-[0_12px_24px_rgba(16,42,67,0.18)]">
+                    </div>
+
+                </div>
+
+                <div id="wish-banner" class="hidden -mt-8 sm:-mt-10 z-20 relative px-6 py-4 rounded-2xl bg-gradient-to-r from-iceblue via-white to-iceblue border border-periwinkle text-navy text-sm sm:text-base font-semibold shadow-md max-w-sm">
+                    Yeay!!!🥳🎊🥳🎉🎉
+                </div>
+                <button id="relight-btn" class="hidden mt-3 z-20 relative px-5 py-2 rounded-full bg-white border border-periwinkle text-royal text-xs font-medium hover:bg-pastelblue/60 transition cursor-pointer">
+                    Nyalakan Lagi Lilin
+                </button>
+            </div>
+        </section>
+
+        <!-- 5. HARAPAN & DOA DI USIA 20 -->
+        <section class="reveal space-y-8">
+            <div class="text-center glass-card rounded-2xl py-5 px-6 max-w-xl mx-auto">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dusty">20th Chapter Wishes</span>
+                <h3 class="font-serif text-3xl sm:text-4xl text-navy font-semibold mt-1">Harapan & Doa di Usia 20</h3>
+            </div>
+
+            <div class="flex flex-col items-center py-4">
+                <div id="wish-stack" class="wish-stack-container"></div>
+            </div>
+        </section>
+
+        <!-- 6. 19 BINGKAI FOTO / VIDEO BERGERAK TERUS DARI KIRI KE KANAN -->
+        <section class="reveal space-y-6 -mx-4 sm:-mx-6 lg:-mx-8">
+            <div class="text-center px-4">
+                <div class="inline-block glass-card rounded-2xl px-7 py-4">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dusty">Endless Memories</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-navy font-semibold mt-1">Bingkai Cerita</h3>
+                </div>
+            </div>
+
+            <div class="marquee-viewport py-4">
+                <div id="marquee-track" class="marquee-track"></div>
+            </div>
+        </section>
+
+        <!-- 7. GALERI KENANGAN 8 FOTO / VIDEO -->
+        <section class="reveal space-y-10">
+            <div class="text-center">
+                <div class="inline-block glass-card rounded-2xl px-7 py-4">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-dusty">Memory Gallery</span>
+                    <h3 class="font-serif text-3xl sm:text-4xl text-navy font-semibold mt-1">Ruang Kenangan</h3>
+                </div>
+            </div>
+
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-6 items-start"></div>
+        </section>
+
+        <!-- 8. FOOTER -->
+      <footer class="reveal text-center pt-8 pb-11">
+            <div class="glass-card rounded-2xl py-5 px-5 sm:px-7 w-fit max-w-full mx-auto flex items-center justify-center gap-1">     
+                <div class="space-y-0.5 px-3 sm:px-5 z-10">
+                    <p class="font-script text-3xl sm:text-4xl text-navy leading-none whitespace-nowrap">Salza Bella Putri Adelia</p>
+                    <p class="text-xs sm:text-sm text-royal/90">From Elang</p>
+                </div>   
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Floating Music Toggle -->
+    <button id="music-toggle" title="Putar/Hentikan Musik" aria-label="Putar musik lagu_my_love" class="fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-cream/95 border border-periwinkle shadow-xl text-royal hover:bg-pastelblue transition-all duration-300 flex items-center justify-center cursor-pointer">
+        <svg id="music-icon-play" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19a2 2 0 11-4 0 2 2 0 014 0zm12-3a2 2 0 11-4 0 2 2 0 014 0z"/>
+        </svg>
+        <svg id="music-icon-pause" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/>
+        </svg>
+    </button>
+
+    <script>
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+
+        function enforceMutedVideo(videoEl) {
+            if (!videoEl) return;
+            videoEl.muted = true;
+            videoEl.defaultMuted = true;
+            videoEl.volume = 0;
+            videoEl.removeAttribute('controls');
+            videoEl.addEventListener('volumechange', () => {
+                if (!videoEl.muted || videoEl.volume !== 0) {
+                    videoEl.muted = true;
+                    videoEl.volume = 0;
+                }
+            });
+        }
+
+        function enforceAllVideosMuted() {
+            document.querySelectorAll('video').forEach(enforceMutedVideo);
+        }
+
+        function isVideoFile(src) {
+            return /\.(mp4|webm|ogg)(\?.*)?$/i.test((src || '').trim());
+        }
+
+        function renderMediaHTML(src, alt) {
+            if (!src) return '';
+            if (isVideoFile(src)) {
+                return `<video src="${src}" autoplay loop muted playsinline disablePictureInPicture class="w-full h-full object-cover pointer-events-none"></video>`;
+            }
+            return `<img src="${src}" alt="${alt}" class="w-full h-full object-cover">`;
+        }
+
+        // Toast helper
+        const toastEl = document.getElementById('toast');
+        let toastTimer = null;
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.remove('opacity-0', '-translate-y-4');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', '-translate-y-4');
+            }, 2400);
+        }
+
+        // Audio Kontrol (lagu_my_love.mp3)
+        const bgMusic = document.getElementById('bg-music');
+        const iconPlay = document.getElementById('music-icon-play');
+        const iconPause = document.getElementById('music-icon-pause');
+        let isPlayingMusic = false;
+
+        function playBgMusic() {
+            bgMusic.play().then(() => {
+                isPlayingMusic = true;
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+            }).catch(() => {
+                showToast('Gagal memutar lagu_my_love.mp3 (cek nama file/folder)');
+            });
+        }
+
+        function pauseBgMusic() {
+            bgMusic.pause();
+            isPlayingMusic = false;
+            iconPlay.classList.remove('hidden');
+            iconPause.classList.add('hidden');
+        }
+
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            if (!isPlayingMusic) {
+                playBgMusic();
+                showToast('Memutar lagu_my_love');
+            } else {
+                pauseBgMusic();
+                showToast('Musik dihentikan');
+            }
+        });
+
+        // Gebyaran Bunga saat Buka Kado
+        const burstLayer = document.getElementById('floral-burst-layer');
+        const flowerPalette = [
+            { petal: '#DCEEFB', center: '#D4AF37' },
+            { petal: '#B8CCF0', center: '#244A7C' },
+            { petal: '#FFFFFF', center: '#6C8EBF' },
+            { petal: '#8FB8E8', center: '#FFFDF9' }
+        ];
+
+        function triggerFloralBurst() {
+            const count = 34;
+            const maxDist = Math.max(window.innerWidth, window.innerHeight) * 0.62;
+
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+                const dist = maxDist * (0.38 + Math.random() * 0.62);
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist;
+                const rot = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 340);
+                const sc = 0.8 + Math.random() * 1.1;
+                const dur = 1.05 + Math.random() * 0.55;
+                const size = 26 + Math.random() * 26;
+                const pal = flowerPalette[i % flowerPalette.length];
+
+                const el = document.createElement('div');
+                el.className = 'burst-flower';
+                el.style.width = `${size}px`;
+                el.style.height = `${size}px`;
+                el.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+                el.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+                el.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+                el.style.setProperty('--sc', sc.toFixed(2));
+                el.style.setProperty('--dur', `${dur.toFixed(2)}s`);
+
+                el.innerHTML = `
+                    <svg viewBox="0 0 48 48" fill="none" class="w-full h-full drop-shadow-md">
+                        <circle cx="24" cy="11" r="8" fill="${pal.petal}"/>
+                        <circle cx="36" cy="20" r="8" fill="${pal.petal}"/>
+                        <circle cx="32" cy="35" r="8" fill="${pal.petal}"/>
+                        <circle cx="16" cy="35" r="8" fill="${pal.petal}"/>
+                        <circle cx="12" cy="20" r="8" fill="${pal.petal}"/>
+                        <circle cx="24" cy="24" r="7" fill="${pal.center}"/>
+                    </svg>
+                `;
+                burstLayer.appendChild(el);
+            }
+
+            setTimeout(() => {
+                burstLayer.innerHTML = '';
+            }, 1850);
+        }
+
+        // 1. Opening Gift Overlay
+        const welcomeOverlay = document.getElementById('welcome-overlay');
+        document.getElementById('open-gift-btn').addEventListener('click', () => {
+            document.body.classList.remove('lock-scroll');
+            window.scrollTo({ top: 0, behavior: 'instant' });
+            enforceAllVideosMuted();
+            playBgMusic();
+            triggerFloralBurst();
+            welcomeOverlay.classList.add('hidden-overlay');
+            setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 900);
+        });
+
+        // 2. Scroll Reveal
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        // 3. P.S. Toggle
+        const psContent = document.getElementById('ps-content');
+        const psBtnText = document.getElementById('ps-btn-text');
+        document.getElementById('ps-toggle-btn').addEventListener('click', () => {
+            const isOpen = psContent.classList.toggle('open');
+            psBtnText.textContent = isOpen ? 'Sembunyikan P.S.' : 'Tampilkan P.S.';
+        });
+
+        // 4. Interactive Candles ("2" and "0")
+        const extinguishedState = { '2': false, '0': false };
+        const wishBanner = document.getElementById('wish-banner');
+        const cakeInstruction = document.getElementById('cake-instruction');
+        const relightBtn = document.getElementById('relight-btn');
+
+        function fireCelebrationConfetti() {
+            if (typeof confetti !== 'function') return;
+            const colors = ['#6C8EBF', '#B8CCF0', '#DCEEFB', '#FFFFFF', '#D4AF37'];
+            confetti({ particleCount: 90, spread: 85, origin: { y: 0.6 }, colors });
+            setTimeout(() => {
+                confetti({ particleCount: 55, angle: 60, spread: 60, origin: { x: 0.1, y: 0.65 }, colors });
+                confetti({ particleCount: 55, angle: 120, spread: 60, origin: { x: 0.9, y: 0.65 }, colors });
+            }, 350);
+        }
+
+        document.querySelectorAll('.candle-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const num = btn.getAttribute('data-number');
+                if (extinguishedState[num]) return;
+                document.getElementById('flame-' + num).classList.add('extinguished');
+                const smoke = document.getElementById('smoke-' + num);
+                smoke.classList.remove('active');
+                void smoke.offsetWidth;
+                smoke.classList.add('active');
+                extinguishedState[num] = true;
+
+                if (extinguishedState['2'] && extinguishedState['0']) {
+                    cakeInstruction.textContent = '👏🏻👏🏻🥳🥳';
+                    wishBanner.classList.remove('hidden');
+                    relightBtn.classList.remove('hidden');
+                    showToast('Selamat Ulang Tahun ke-20, Salza!');
+                    fireCelebrationConfetti();
+                } else {
+                    const remaining = extinguishedState['2'] ? '0' : '2';
+                    showToast(`Lilin angka ${num} padam! Sekarang tiup lilin angka ${remaining}.`);
+                }
+            });
+        });
+
+        relightBtn.addEventListener('click', () => {
+            ['2', '0'].forEach(num => {
+                extinguishedState[num] = false;
+                document.getElementById('flame-' + num).classList.remove('extinguished');
+                document.getElementById('smoke-' + num).classList.remove('active');
+            });
+            wishBanner.classList.add('hidden');
+            relightBtn.classList.add('hidden');
+            cakeInstruction.innerHTML = 'Klik api pada lilin angka <strong>2</strong> dan <strong>0</strong> untuk meniupnya, lalu buat permintaan terbaikmu!';
+        });
+
+        // 5. STACKED WISH CARDS
+        const wishData = [
+            { title: "Kesehatan & Ketenangan", text: "tubuhmu selalu sehat, pikiranmu tetap tenang di tengah kesibukan, dan hatimu selalu damai di usia 20 ini." },
+            { title: "Impian yang Terwujud", text: "setiap mimpi dan target besar yang kamu susun di kepala dua ini satu per satu menjadi nyata di waktu terbaik." },
+            { title: "Kebahagiaan Sederhana", text: "kamu selalu menemukan alasan kecil untuk tersenyum setiap hari, bahkan dari hal-hal sederhana." },
+            { title: "Dikelilingi Cinta", text: "langkahmu selalu ditemani keluarga, sahabat, dan orang-orang tulus yang menghargai dan menyayangimu apa adanya." },
+            { title: "Langkah yang Dimudahkan", text: "setiap urusan pendidikan, rencana masa depanmu selalu dibukakan pintu kemudahan dan keberkahan." },
+            { title: "Selalu Bersinar", text: "Jangan pernah redupkan cahayamu. Teruslah tumbuh, percaya diri, dan bersinar dengan keanggunanmu di usia ke-20." },
+            { title: "Penuh Syukur & Harapan", text: "setiap hari baru membawa pelajaran berharga, keberanian untuk bermimpi lebih tinggi, dan kebahagiaan tanpa batas." }
+        ];
+
+        const wishStackEl = document.getElementById('wish-stack');
+        let cardOrder = wishData.map((_, i) => i);
+        let isAnimatingCard = false;
+        let wheelCooldown = false;
+
+        function createWishStack() {
+            wishStackEl.innerHTML = '';
+            wishData.forEach((item, idx) => {
+                const card = document.createElement('div');
+                card.className = 'stack-card';
+                card.dataset.index = idx;
+                card.innerHTML = `
+                    <div class="w-12 h-12 rounded-full bg-pastelblue flex items-center justify-center mb-4 border-2 border-periwinkle text-royal font-serif font-bold text-lg">
+                        ${idx + 1}
+                    </div>
+                    <h4 class="font-serif text-xl font-bold text-navy mb-3">${item.title}</h4>
+                    <p class="text-xs sm:text-sm text-navy/85 leading-relaxed">${item.text}</p>
+                `;
+                wishStackEl.appendChild(card);
+            });
+            updateStackPositions();
+        }
+
+        function updateStackPositions() {
+            const cards = wishStackEl.querySelectorAll('.stack-card');
+            cardOrder.forEach((dataIdx, pos) => {
+                const card = cards[dataIdx];
+                if (!card) return;
+                const randomAngles = [0, 4.5, -5.5, 3, -3.5, 6, -4];
+                const angle = pos === 0 ? -1 : randomAngles[pos % randomAngles.length];
+                const translateY = pos * 6;
+                const scale = Math.max(0.84, 1 - pos * 0.032);
+                const zIndex = wishData.length - pos;
+
+                card.style.zIndex = zIndex;
+                card.style.opacity = 1;
+                card.style.transform = `translateY(${translateY}px) rotate(${angle}deg) scale(${scale})`;
+            });
+        }
+
+        function swipeTopCardBack() {
+            if (isAnimatingCard) return;
+            isAnimatingCard = true;
+            const topIdx = cardOrder[0];
+            const topCard = wishStackEl.querySelector(`.stack-card[data-index="${topIdx}"]`);
+            if (!topCard) { isAnimatingCard = false; return; }
+
+            topCard.classList.add('flying-up');
+
+            setTimeout(() => {
+                cardOrder.push(cardOrder.shift());
+                topCard.classList.remove('flying-up');
+                updateStackPositions();
+
+                setTimeout(() => {
+                    isAnimatingCard = false;
+                }, 400);
+            }, 340);
+        }
+
+        createWishStack();
+
+        wishStackEl.addEventListener('click', swipeTopCardBack);
+
+        wishStackEl.addEventListener('wheel', (e) => {
+           if (e.deltaY > 18) {
+                e.preventDefault();
+                if (wheelCooldown) return;
+                wheelCooldown = true;
+                swipeTopCardBack();
+                setTimeout(() => { wheelCooldown = false; }, 650);
+            }
+        }, { passive: false });
+
+        let touchStartY = 0;
+        wishStackEl.addEventListener('touchstart', (e) => {
+            touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        wishStackEl.addEventListener('touchend', (e) => {
+            const touchEndY = e.changedTouches[0].clientY;
+            if (touchStartY - touchEndY > 40) swipeTopCardBack();
+        }, { passive: true });
+
+        // 6. 19 BINGKAI FOTO / VIDEO MARQUEE
+        const marqueeTrack = document.getElementById('marquee-track');
+        const marqueePhotos = [
+            "foto_2.jpeg", "foto_3.jpeg", "foto_4.jpeg", "foto_6.jpeg", "foto_7.jpeg", "foto_19.jpeg",
+            "foto_8.jpeg", "foto_9.jpeg", "foto_10.jpeg", "foto_11.jpeg", "foto_15.jpeg", "foto_23.jpeg",
+            "foto_16.jpeg", "foto_18.jpeg", "foto_20.jpeg", "foto_21.jpeg", "foto_1.jpeg", "foto_14.jpeg", "foto_24.jpeg"
+        ];
+        const marqueeFramesHTML = marqueePhotos.map((src, idx) => `
+            <div class="marquee-frame">
+                <div class="w-full aspect-[4/5] rounded-lg overflow-hidden bg-gradient-to-br from-pastelblue via-iceblue to-periwinkle">
+                    ${renderMediaHTML(src, `Foto ${idx + 1}`)}
+                </div>
+            </div>
+        `).join('');
+        marqueeTrack.innerHTML = marqueeFramesHTML + marqueeFramesHTML;
+
+        // 7. GALERI KENANGAN 8 FOTO / VIDEO
+        const galleryItems = [
+            { src: "foto_19.jpeg", colClass: "lg:col-span-4", aspectClass: "aspect-[4/5]", tiltClass: "lg:rotate-[-2deg]", gradientClass: "from-pastelblue via-iceblue to-periwinkle" },
+            { src: "foto_12.jpeg", colClass: "lg:col-span-4 lg:mt-6", aspectClass: "aspect-square", tiltClass: "lg:rotate-[1.5deg]", gradientClass: "from-periwinkle/80 via-pastelblue to-cream" },
+            { src: "foto_1.jpeg", colClass: "lg:col-span-4", aspectClass: "aspect-[4/5]", tiltClass: "lg:rotate-[-1deg]", gradientClass: "from-iceblue via-pastelblue to-periwinkle/90" },
+            { src: "foto_17.jpeg", colClass: "lg:col-span-3", aspectClass: "aspect-[4/5]", tiltClass: "lg:rotate-[2deg]", gradientClass: "from-pastelblue via-periwinkle/70 to-iceblue" },
+            { src: "foto_5.jpeg", colClass: "lg:col-span-4 lg:mt-3", aspectClass: "aspect-square", tiltClass: "lg:rotate-[-1.8deg]", gradientClass: "from-iceblue via-periwinkle/60 to-pastelblue" },
+            { src: "foto_13.jpeg", colClass: "lg:col-span-4", aspectClass: "aspect-[4/5]", tiltClass: "lg:rotate-[1.2deg]", gradientClass: "from-periwinkle/70 via-iceblue to-pastelblue" },
+            { src: "vidio_1.mp4", colClass: "lg:col-span-5 lg:mt-4", aspectClass: "aspect-video", tiltClass: "lg:rotate-[-2.2deg]", gradientClass: "from-pastelblue via-cream to-periwinkle" },
+            { src: "foto_22.jpeg", colClass: "lg:col-span-4 lg:mt-4", aspectClass: "aspect-[4/3]", tiltClass: "lg:rotate-[-1.8deg]", gradientClass: "from-iceblue via-periwinkle/60 to-pastelblue" }
+        ];
+
+        const galleryGrid = document.getElementById('gallery-grid');
+        galleryGrid.innerHTML = galleryItems.map((item, idx) => `
+            <div class="${item.colClass} bg-cream p-3 rounded-2xl shadow-lg border border-periwinkle/70 ${item.tiltClass} hover:rotate-0 transition-transform duration-300">
+                <div class="relative w-full ${item.aspectClass} rounded-xl overflow-hidden bg-gradient-to-br ${item.gradientClass}">
+                    ${renderMediaHTML(item.src, `Kenangan ${idx + 1}`)}
+                </div>
+            </div>
+        `).join('');
+
+        enforceAllVideosMuted();
+    </script>
+</body>
+</html>
